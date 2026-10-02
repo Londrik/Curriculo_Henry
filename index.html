@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Currículo Interativo - Henry Ribeiro dos Santos Cardoso</title>
+    <title>Currículo - Henry Ribeiro dos Santos Cardoso</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome para os ícones de redes sociais -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f8f9fa;
-            color: #343a40;
+            background-color: #f8fafc;
+            color: #1e293b;
         }
 
         ::-webkit-scrollbar {
@@ -22,367 +21,388 @@
         }
 
         ::-webkit-scrollbar-track {
-            background: #e9ecef;
-            border-radius: 10px;
+            background: #f1f5f9;
         }
 
         ::-webkit-scrollbar-thumb {
-            background: #adb5bd;
-            border-radius: 10px;
+            background: #cbd5e1;
+            border-radius: 6px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: #6c757d;
-        }
-
-        /* Ajuste do espaçamento das seções para desktop */
-        @media (min-width: 768px) {
-            .content-section {
-                padding-top: 6rem;
-                margin-top: -4rem;
-            }
-        }
-
-        /* Espaçamento mobile para compensar o menu fixo superior */
-        @media (max-width: 767px) {
-            .content-section {
-                padding-top: 5.5rem;
-                margin-top: -3.5rem;
-            }
+            background: #94a3b8;
         }
 
         .nav-link {
-            transition: all 0.3s ease;
+            transition: all 0.2s ease-in-out;
             border-left: 3px solid transparent;
         }
 
         .nav-link.active,
         .nav-link:hover {
-            background-color: #e9ecef;
-            color: #007bff;
-            border-left-color: #007bff;
+            background-color: #eff6ff;
+            color: #2563eb;
+            border-left-color: #2563eb;
         }
 
         .card {
             background-color: #ffffff;
-            border: 1px solid #dee2e6;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
         }
 
-        .accent-color {
-            color: #007bff;
-        }
-
-        .bg-accent-color {
-            background-color: #007bff;
-        }
-
-        h2 {
-            border-bottom: 2px solid #007bff;
+        .section-title {
+            color: #1d4ed8;
+            border-bottom: 2px solid #3b82f6;
             padding-bottom: 0.5rem;
             margin-bottom: 1.5rem;
+        }
+
+        .content-section {
+            scroll-margin-top: 2rem;
         }
     </style>
 </head>
 
-<!-- Body vira coluna no mobile (flex-col) e linha no desktop (md:flex-row) -->
+<body class="flex flex-col md:flex-row min-h-screen bg-slate-50">
 
-<body class="flex flex-col md:flex-row">
-
-    <!-- Sidebar fixada no topo no mobile e na esquerda no desktop -->
+    <!-- Sidebar Lateral -->
     <nav id="sidebar"
-        class="w-full md:w-64 bg-white shadow-lg fixed top-0 md:h-full p-4 transition-transform duration-300 ease-in-out z-20 flex flex-col justify-between shrink-0">
-        <div class="text-center py-1 md:py-4">
-            <h1 class="text-base md:text-xl font-semibold text-gray-800 break-words">Henry Ribeiro dos Santos Cardoso
-            </h1>
-            <p class="text-xs md:text-sm text-gray-600 mt-0.5 md:mt-1">Software Engineer / Desenvolvedor Full Stack</p>
+        class="w-full md:w-64 bg-white border-r border-slate-200 fixed top-0 md:h-screen p-5 z-30 flex flex-col justify-between shrink-0 shadow-sm">
+        <div>
+            <div class="text-left md:text-center pb-4 border-b border-slate-100">
+                <h1 class="text-base md:text-lg font-bold text-slate-900 leading-tight">Henry Ribeiro dos Santos Cardoso</h1>
+                <p class="text-xs text-blue-600 font-semibold mt-1">Engenheiro de Software</p>
+                <p class="text-xs text-slate-500">Full Stack · Dados · Backend</p>
+            </div>
+
+            <!-- Menu de Navegação -->
+            <ul class="mt-4 flex flex-row overflow-x-auto md:overflow-x-visible md:flex-col gap-1 flex-1 pb-1 md:pb-0 whitespace-nowrap md:whitespace-normal"
+                id="nav-menu">
+                <li><a href="#resumo" class="nav-link block py-2 px-3 rounded text-xs md:text-sm font-medium text-slate-700">Resumo</a></li>
+                <li><a href="#experiencia" class="nav-link block py-2 px-3 rounded text-xs md:text-sm font-medium text-slate-700">Experiência</a></li>
+                <li><a href="#formacao" class="nav-link block py-2 px-3 rounded text-xs md:text-sm font-medium text-slate-700">Formação & Trilhas</a></li>
+                <li><a href="#habilidades" class="nav-link block py-2 px-3 rounded text-xs md:text-sm font-medium text-slate-700">Habilidades Técnicas</a></li>
+                <li><a href="#projetos" class="nav-link block py-2 px-3 rounded text-xs md:text-sm font-medium text-slate-700">Projetos Destacados</a></li>
+                <li><a href="#contato" class="nav-link block py-2 px-3 rounded text-xs md:text-sm font-medium text-slate-700">Contato</a></li>
+            </ul>
         </div>
 
-        <!-- Menu com rolagem horizontal no mobile para não quebrar a tela -->
-        <ul class="mt-2 md:mt-4 flex flex-row overflow-x-auto md:overflow-x-visible md:flex-col gap-1 md:space-y-2 flex-1 pb-1 md:pb-0 whitespace-nowrap md:whitespace-normal"
-            id="nav-menu">
-            <li><a href="#resumo"
-                    class="nav-link block py-1.5 px-3 md:py-2.5 md:px-4 rounded font-medium text-gray-700 text-xs md:text-sm">Resumo</a>
-            </li>
-            <li><a href="#experiencia"
-                    class="nav-link block py-1.5 px-3 md:py-2.5 md:px-4 rounded font-medium text-gray-700 text-xs md:text-sm">Experiência</a>
-            </li>
-            <li><a href="#formacao"
-                    class="nav-link block py-1.5 px-3 md:py-2.5 md:px-4 rounded font-medium text-gray-700 text-xs md:text-sm">Formação</a>
-            </li>
-            <li><a href="#habilidades"
-                    class="nav-link block py-1.5 px-3 md:py-2.5 md:px-4 rounded font-medium text-gray-700 text-xs md:text-sm">Habilidades</a>
-            </li>
-            <li><a href="#projetos"
-                    class="nav-link block py-1.5 px-3 md:py-2.5 md:px-4 rounded font-medium text-gray-700 text-xs md:text-sm">Projetos</a>
-            </li>
-            <li><a href="#contato"
-                    class="nav-link block py-1.5 px-3 md:py-2.5 md:px-4 rounded font-medium text-gray-700 text-xs md:text-sm">Contato</a>
-            </li>
-        </ul>
-
-        <div class="hidden md:block pt-6 text-center text-xs text-gray-500 border-t border-gray-100">
-            <p>&copy; <span id="currentYear"></span> Henry Ribeiro dos Santos Cardoso. Todos os direitos reservados.</p>
+        <div class="hidden md:block pt-4 text-center text-xs text-slate-400 border-t border-slate-100">
+            <p>&copy; <span id="currentYear"></span> Henry Ribeiro. Brasília-DF.</p>
         </div>
     </nav>
 
-    <!-- Main recebe margem superior no mobile (pt-24) e margem esquerda no desktop (md:ml-64) -->
-    <main class="flex-1 pt-28 mobile-pt md:pt-6 md:ml-64 p-4 md:p-10 bg-gray-50 min-h-screen">
+    <!-- Conteúdo Principal Fluido (ocupa 100% da largura restante sem margens vazias) -->
+    <main class="flex-1 w-full min-w-0 mt-20 md:mt-0 md:ml-64 p-4 md:p-8 lg:p-10 space-y-8 bg-slate-50">
 
-        <section id="resumo" class="content-section card rounded-lg p-5 md:p-8 mb-6 md:mb-8">
-            <h2 class="text-xl md:text-3xl font-bold accent-color">Resumo Profissional</h2>
-            <p class="text-sm md:text-base text-gray-700 leading-relaxed text-justify">
-                Desenvolvedor Full Stack com 8 anos de experiência em desenvolvimento web e mobile, proficiente em
-                React, Node.js, Python e bancos de dados relacionais e NoSQL. Habilidade comprovada na criação de
-                soluções eficientes, escaláveis e com foco na experiência do usuário. Experiência em metodologias ágeis
-                como Scrum e Kanban. Buscando uma oportunidade desafiadora para aplicar minhas habilidades técnicas e de
-                resolução de problemas, contribuindo para o sucesso de projetos inovadores e para o crescimento da
-                equipe em um ambiente dinâmico.
+        <!-- Resumo -->
+        <section id="resumo" class="content-section card rounded-lg p-6 md:p-8">
+            <h2 class="text-xl md:text-2xl font-bold section-title">Resumo Profissional</h2>
+            <p class="text-sm md:text-base text-slate-700 leading-relaxed text-justify">
+                Engenheiro de Software com sólida atuação em arquitetura de microsserviços de alta performance, sistemas transacionais resilientes, pipelines de Engenharia de Dados (Lakehouse/Spark) e segurança defensiva (Purple Teaming/SIEM). Domínio nos ecossistemas Python (FastAPI, PySpark), TypeScript (React, Vite, Node, Bun), Flutter, bancos relacionais e em memória (PostgreSQL, OracleDB, Redis, DuckDB), computação distribuída e automação nativa em Linux (Fedora/SELinux) com telemetria e observabilidade completas.
             </p>
         </section>
 
-        <section id="experiencia" class="content-section card rounded-lg p-5 md:p-8 mb-6 md:mb-8">
-            <h2 class="text-xl md:text-3xl font-bold accent-color">Experiência Profissional</h2>
+        <!-- Experiência Profissional -->
+        <section id="experiencia" class="content-section card rounded-lg p-6 md:p-8">
+            <h2 class="text-xl md:text-2xl font-bold section-title">Experiência Profissional</h2>
             <div class="space-y-6">
-                <div class="border-l-4 border-blue-500 pl-4">
-                    <h3 class="text-lg md:text-xl font-semibold text-gray-800">Desenvolvedor Full Stack Pleno</h3>
-                    <p class="text-xs md:text-sm text-gray-600"> T4B | Brasília-DF | Mar 2025 - Presente</p>
-                    <ul class="list-disc list-inside mt-2 text-xs md:text-sm text-gray-700 space-y-1">
-                        <li>Liderei o desenvolvimento do frontend de um novo produto SaaS, utilizando React e
-                            TypeScript, resultando em uma interface 20% mais rápida.</li>
-                        <li>Desenvolvi APIs RESTful robustas com Node.js e Express, melhorando a performance de
-                            consultas em 30%.</li>
-                        <li>Colaborei na migração de infraestrutura para AWS, otimizando custos em 15%.</li>
-                        <li>Participei ativamente de cerimônias ágeis (Scrum), contribuindo para entregas contínuas e de
-                            alta qualidade.</li>
+
+                <!-- Brassol -->
+                <div class="border-l-4 border-blue-600 pl-4 py-0.5">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                        <h3 class="text-base md:text-lg font-bold text-slate-900">Engenheiro de Software / Backend Developer</h3>
+                        <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded w-fit mt-1 sm:mt-0">Jul 2026 - Presente</span>
+                    </div>
+                    <p class="text-xs md:text-sm font-medium text-slate-600 mb-2">Brassol · Brasília-DF (Remoto)</p>
+                    <ul class="list-disc list-inside text-xs md:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+                        <li>Arquitetura e desenvolvimento de microsserviços SaaS utilizando Python e FastAPI, viabilizando comunicação de baixa latência com frontend web e aplicativo mobile em Flutter.</li>
+                        <li>Engenharia de integração de dados entre APIs modernas e sistemas legados ERP em Delphi com bancos de dados OracleDB.</li>
+                        <li>Modelagem avançada, particionamento e otimização de consultas em PostgreSQL, além de estratégias de cache e lock distribuído via Redis.</li>
+                        <li>Implementação de observabilidade contínua com Prometheus, Grafana e Sentry, com auditorias e conformidade às diretrizes de segurança OWASP.</li>
+                        <li>Construção e sustentação de esteiras de CI/CD para deploy ágil, linting rigoroso e testes automatizados de integração.</li>
                     </ul>
                 </div>
-                <div class="border-l-4 border-blue-500 pl-4">
-                    <h3 class="text-lg md:text-xl font-semibold text-gray-800">Software Engineer</h3>
-                    <p class="text-xs md:text-sm text-gray-600">Conecta Tecnologias | Brasília-DF | Jan 2021 - Fev 2022
-                    </p>
-                    <ul class="list-disc list-inside mt-2 text-xs md:text-sm text-gray-700 space-y-1">
-                        <li>Otimizei a montagem e manutenção de 50+ computadores, reducing o tempo de serviço em 15%.
-                        </li>
-                        <li>Desenvolvi scripts de automação em Python para backup de dados, economizando aproximadamente
-                            10 horas/mês para a equipe.</li>
-                        <li>Participei do ciclo completo de desenvolvimento de um sistema web interno de gestão de
-                            chamados (HTML, CSS, JavaScript, Python), contribuindo para a entrega de 3 funcionalidades
-                            chave.</li>
+
+                <!-- T4B -->
+                <div class="border-l-4 border-slate-400 pl-4 py-0.5">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                        <h3 class="text-base md:text-lg font-bold text-slate-900">Desenvolvedor Full Stack</h3>
+                        <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded w-fit mt-1 sm:mt-0">Mar 2025 - Jun 2026</span>
+                    </div>
+                    <p class="text-xs md:text-sm font-medium text-slate-600 mb-2">T4B · Brasília-DF</p>
+                    <ul class="list-disc list-inside text-xs md:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+                        <li>Desenvolvimento de frontend escalável de produto SaaS com React, Vite e TypeScript, reduzindo o tempo de carregamento e build em 20%.</li>
+                        <li>Implementação de APIs RESTful estruturadas com Node.js, Bun e Express, gerando ganho de performance em consultas de 30%.</li>
+                        <li>Migração e monitoramento de infraestrutura em nuvem na AWS (EC2, S3, RDS), com otimização de custos operacionais em 15%.</li>
+                        <li>Participação em times ágeis (Scrum), revisão técnica de código e garantia de entrega contínua.</li>
                     </ul>
                 </div>
-                <div class="border-l-4 border-blue-500 pl-4">
-                    <h3 class="text-lg md:text-xl font-semibold text-gray-800">Desenvolvedor Baixo nível C/C++ </h3>
-                    <p class="text-xs md:text-sm text-gray-600">Evolve | Brasília-DF | feveiro 2019 - Dez 2024</p>
-                    <ul class="list-disc list-inside mt-2 text-xs md:text-sm text-gray-700 space-y-1">
-                        <li>Colaborei na programação de microcontroladores ESP32 para um projeto de IoT, implementando 2
-                            módulos de sensores.</li>
-                        <li>Executei testes em sistemas embarcados, identificando e auxiliando na correção de 5 bugs
-                            críticos, garantindo a qualidade do produto.</li>
-                        <li>Criei e atualizei documentação técnica de processos, melhorando a clareza e o onboarding de
-                            novos membros em 20%.</li>
+
+                <!-- Conecta Tecnologias -->
+                <div class="border-l-4 border-slate-300 pl-4 py-0.5">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                        <h3 class="text-base md:text-lg font-semibold text-slate-800">Software Engineer / Automação</h3>
+                        <span class="text-xs text-slate-500 mt-1 sm:mt-0">Jan 2021 - Fev 2022</span>
+                    </div>
+                    <p class="text-xs md:text-sm text-slate-600 mb-2">Conecta Tecnologias · Brasília-DF</p>
+                    <ul class="list-disc list-inside text-xs md:text-sm text-slate-700 space-y-1 leading-relaxed">
+                        <li>Desenvolvimento de scripts de automação em Python para rotinas críticas de backup e integridade de dados operacionais.</li>
+                        <li>Construção e suporte de sistema web interno para controle e abertura de chamados técnicos.</li>
+                        <li>Diagnóstico e manutenção de redes de computadores, servidores e estações de trabalho.</li>
+                    </ul>
+                </div>
+
+                <!-- Evolve -->
+                <div class="border-l-4 border-slate-300 pl-4 py-0.5">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                        <h3 class="text-base md:text-lg font-semibold text-slate-800">Desenvolvedor C/C++ & Sistemas Embarcados</h3>
+                        <span class="text-xs text-slate-500 mt-1 sm:mt-0">Fev 2019 - Dez 2024</span>
+                    </div>
+                    <p class="text-xs md:text-sm text-slate-600 mb-2">Evolve · Brasília-DF</p>
+                    <ul class="list-disc list-inside text-xs md:text-sm text-slate-700 space-y-1 leading-relaxed">
+                        <li>Programação em baixo nível e firmware para microcontroladores ESP32 em soluções de IoT e telemetria de sensores.</li>
+                        <li>Execução de testes de integração e depurações de memória e concorrência em sistemas embarcados.</li>
+                        <li>Criação de documentação técnica detalhada para arquitetura e treinamento técnico interno.</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <section id="formacao" class="content-section card rounded-lg p-5 md:p-8 mb-6 md:mb-8">
-            <h2 class="text-xl md:text-3xl font-bold accent-color">Formação Acadêmica</h2>
-            <div class="space-y-4 text-sm md:text-base">
-                <div>
-                    <h3 class="text-lg font-semibold text-gray-800">Bacharelado em Engenharia de Software</h3>
-                    <p class="text-gray-600">Universidade Católica de Brasília (UCB) | Cursando (6º Período)</p>
-                    <p class="text-xs text-gray-500 mt-0.5">Coeficiente de Rendimento Acadêmico (CRA): 9,2</p>
+        <!-- Formação Acadêmica & Especializações -->
+        <section id="formacao" class="content-section card rounded-lg p-6 md:p-8">
+            <h2 class="text-xl md:text-2xl font-bold section-title">Formação & Especializações</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded border border-slate-100 bg-slate-50">
+                    <span class="text-xs font-bold text-blue-600 uppercase">Graduação</span>
+                    <h3 class="text-base font-bold text-slate-900 mt-1">Bacharelado em Engenharia de Software</h3>
+                    <p class="text-xs md:text-sm text-slate-600">Universidade Católica de Brasília (UCB) · 6º Período</p>
+                    <p class="text-xs text-slate-500 mt-1">Coeficiente de Rendimento Acadêmico (CRA): <strong>9,2</strong></p>
                 </div>
-                <div>
-                    <h3 class="text-lg font-semibold text-gray-800">Curso Técnico em Desenvolvimento de Sistemas</h3>
-                    <p class="text-gray-600">Senai | Cursando</p>
+
+                <div class="p-4 rounded border border-slate-100 bg-slate-50">
+                    <span class="text-xs font-bold text-blue-600 uppercase">Ensino Técnico</span>
+                    <h3 class="text-base font-bold text-slate-900 mt-1">Desenvolvimento de Sistemas</h3>
+                    <p class="text-xs md:text-sm text-slate-600">SENAI · Conclusão / Em formação</p>
+                    <p class="text-xs text-slate-500 mt-1">Foco em lógica, bancos de dados relacionais e arquitetura de software</p>
                 </div>
-                <div>
-                    <h3 class="text-lg font-semibold text-gray-800">Certificação Microsoft Certified: Azure AI
-                        Fundamentals (AI-900)</h3>
-                    <p class="text-gray-600">Microsoft</p>
+
+                <div class="p-4 rounded border border-slate-100 bg-slate-50">
+                    <span class="text-xs font-bold text-emerald-600 uppercase">Trilha de Especialização</span>
+                    <h3 class="text-base font-bold text-slate-900 mt-1">Big Data & Azure Databricks</h3>
+                    <p class="text-xs text-slate-600">Microsoft Learn</p>
+                    <p class="text-xs text-slate-500 mt-1">Engenharia de Dados em Nuvem, Data Lake Storage e Processamento Paralelo</p>
                 </div>
-                <div>
-                    <h3 class="text-lg font-semibold text-gray-800">Certificação AWS Cloud Practitioner</h3>
-                    <p class="text-gray-600">Amazon Web Services | Emitida em Mar 2024</p>
+
+                <div class="p-4 rounded border border-slate-100 bg-slate-50">
+                    <span class="text-xs font-bold text-purple-600 uppercase">Trilha de Especialização</span>
+                    <h3 class="text-base font-bold text-slate-900 mt-1">IA Generativa & Modelos Gemini</h3>
+                    <p class="text-xs text-slate-600">Google AI / Ecossistema Gemini</p>
+                    <p class="text-xs text-slate-500 mt-1">Engenharia de Prompt, Context Caching, RAG Pipelines e Agentes Autônomos</p>
+                </div>
+
+                <div class="p-4 rounded border border-slate-100 bg-slate-50">
+                    <span class="text-xs font-bold text-blue-600 uppercase">Certificação</span>
+                    <h3 class="text-base font-bold text-slate-900 mt-1">Azure AI Fundamentals (AI-900)</h3>
+                    <p class="text-xs text-slate-600">Microsoft Certified</p>
+                </div>
+
+                <div class="p-4 rounded border border-slate-100 bg-slate-50">
+                    <span class="text-xs font-bold text-amber-600 uppercase">Certificação</span>
+                    <h3 class="text-base font-bold text-slate-900 mt-1">AWS Certified Cloud Practitioner</h3>
+                    <p class="text-xs text-slate-600">Amazon Web Services · Emitida em Mar 2024</p>
                 </div>
             </div>
         </section>
 
-        <section id="habilidades" class="content-section card rounded-lg p-5 md:p-8 mb-6 md:mb-8">
-            <h2 class="text-xl md:text-3xl font-bold accent-color">Habilidades Técnicas</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-sm md:text-base">
+        <!-- Habilidades Técnicas -->
+        <section id="habilidades" class="content-section card rounded-lg p-6 md:p-8">
+            <h2 class="text-xl md:text-2xl font-bold section-title">Habilidades Técnicas</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
                 <div>
-                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Frontend</h3>
-                    <ul class="list-disc list-inside text-gray-700 space-y-0.5">
-                        <li>HTML5, CSS3, JavaScript (ES6+),</li>
-                        <li>React, Next.js, Vue.js, Angular</li>
-                        <li>Tailwind CSS, Bootstrap</li>
-                        <li>Design Responsivo, Figma</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Backend</h3>
-                    <ul class="list-disc list-inside text-gray-700 space-y-0.5">
-                        <li>Node.js, Express.js, PHP</li>
-                        <li>Python (Django, FastAPI, Flask)</li>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b pb-1 mb-2">Backend & Runtimes</h3>
+                    <ul class="text-xs md:text-sm text-slate-700 space-y-1">
+                        <li><strong>Python:</strong> FastAPI, Flask, Django, asyncpg</li>
+                        <li><strong>Node.js & Bun:</strong> Express, NestJS</li>
+                        <li><strong>TypeScript & JavaScript (ESNext)</strong></li>
+                        <li>Java (Spring Boot), PHP, Delphi</li>
                         <li>C, C++, Rust, ARM assembly</li>
-                        <li>TypeScript, Java (Spring Boot)</li>
-                        <li>APIs RESTful, GraphQL, WebSockets, RabbitMQ, Webhooks</li>
+                        <li>RabbitMQ, Kafka, WebSockets, REST, GraphQL</li>
                     </ul>
                 </div>
+
                 <div>
-                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Mobile</h3>
-                    <ul class="list-disc list-inside text-gray-700 space-y-0.5">
-                        <li>React Native</li>
-                        <li>Flutter (Básico)</li>
-                        <li>Kotlin, Swift, Java</li>
-                        <li>Ionic, Dart</li>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b pb-1 mb-2">Frontend & Mobile</h3>
+                    <ul class="text-xs md:text-sm text-slate-700 space-y-1">
+                        <li><strong>Frontend:</strong> React, Next.js, Vite</li>
+                        <li>Vue.js, Angular, Tailwind CSS, Bootstrap</li>
+                        <li><strong>Mobile:</strong> Flutter (Dart), React Native / Expo</li>
+                        <li>Kotlin, Swift, Java Mobile, Ionic</li>
+                        <li>Prototipação no Figma & UI/UX Responsivo</li>
                     </ul>
                 </div>
+
                 <div>
-                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Banco de Dados</h3>
-                    <ul class="list-disc list-inside text-gray-700 space-y-0.5">
-                        <li>PostgreSQL, MySQL, Redis</li>
-                        <li>MongoDB, Firebase, SupabaseDB</li>
-                        <li>CosmosDB, SQLite, DuckDB</li>
-                        <li>Amazon RDS, DynamoDB, Aurora</li>
-                        <li>Modelagem de Dados, SQL Avançado</li>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b pb-1 mb-2">Engenharia de Dados</h3>
+                    <ul class="text-xs md:text-sm text-slate-700 space-y-1">
+                        <li><strong>Apache Spark (PySpark):</strong> Arquitetura Medalhão</li>
+                        <li><strong>DuckDB:</strong> In-memory pushdown & vetorizado</li>
+                        <li><strong>PostgreSQL:</strong> MVCC, HOT, fillfactor, Ledger</li>
+                        <li>OracleDB, Redis (Lock & Cache), MySQL</li>
+                        <li>Azure Databricks, Data Lake, MinIO S3</li>
+                        <li>Cloudflare D1, SQLite, MongoDB, CosmosDB</li>
                     </ul>
                 </div>
+
                 <div>
-                    <h3 class="text-lg font-semibold text-gray-800 mb-2">DevOps & Cloud</h3>
-                    <ul class="list-disc list-inside text-gray-700 space-y-0.5">
-                        <li>Git, GitHub, GitLab</li>
-                        <li>Docker, Kubernetes (Básico)</li>
-                        <li>AWS (EC2, S3, RDS, Lambda)</li>
-                        <li>CI/CD (Jenkins, GitHub Actions)</li>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b pb-1 mb-2">DevOps & Cloud</h3>
+                    <ul class="text-xs md:text-sm text-slate-700 space-y-1">
+                        <li>Docker Compose, SELinux policies (:z flags)</li>
+                        <li>AWS (EC2, S3, RDS, Lambda) & Azure</li>
+                        <li>Cloudflare Pages, Workers & CDN</li>
+                        <li>Git, GitHub Actions, GitLab CI/CD</li>
+                        <li>Kubernetes (Fundamentos)</li>
                     </ul>
                 </div>
+
                 <div>
-                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Sistemas & Ferramentas de IA</h3>
-                    <ul class="list-disc list-inside text-gray-700 space-y-0.5">
-                        <li>Linux (Arch, Mint, Ubuntu, Hyprland)</li>
-                        <li>Shell Script, Terminal avançado</li>
-                        <li>Cursor AI, GitHub Copilot, Claude Code</li>
-                        <li>Metodologias Ágeis (Scrum, Kanban)</li>
-                        <li>Jira, Confluence, Trello, Linear</li>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b pb-1 mb-2">Segurança & Observabilidade</h3>
+                    <ul class="text-xs md:text-sm text-slate-700 space-y-1">
+                        <li>Elasticsearch, Kibana SIEM, Filebeat (ECS)</li>
+                        <li>Purple Teaming & Detecção de Ameaças</li>
+                        <li>Diretrizes OWASP, Ruff, Semgrep, Bandit</li>
+                        <li>Prometheus, Grafana, Sentry</li>
+                        <li>Testes de Carga com k6</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b pb-1 mb-2">IA & Ambiente Operacional</h3>
+                    <ul class="text-xs md:text-sm text-slate-700 space-y-1">
+                        <li>API Gemini, RAG Pipelines, Context Engineering</li>
+                        <li>Cursor AI, Claude Code, GitHub Copilot</li>
+                        <li>Linux Nativo (Fedora, Bash/Zsh, Scripts)</li>
+                        <li>Streamlit, Plotly Express</li>
+                        <li>Scrum, Kanban, Jira</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <section id="projetos" class="content-section card rounded-lg p-5 md:p-8 mb-6 md:mb-8">
-            <h2 class="text-xl md:text-3xl font-bold accent-color">Projetos Destacados</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 text-sm md:text-base">
-                <div
-                    class="border p-4 rounded-md shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between bg-white">
+        <!-- Projetos Destacados -->
+        <section id="projetos" class="content-section card rounded-lg p-6 md:p-8">
+            <h2 class="text-xl md:text-2xl font-bold section-title">Projetos Destacados</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- Projeto 1: Motor Transacional -->
+                <div class="border border-slate-200 p-5 rounded-lg bg-white flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
                     <div>
-                        <h3 class="text-lg font-semibold text-gray-800">Projeto Senai</h3>
-                        <p class="text-xs text-gray-500 mb-2">Tecnologias: Desenvolvimento de Software / Projetos
-                            Acadêmicos</p>
-                        <p class="text-gray-700 text-xs md:text-sm">Soluções e aplicações práticas criadas durante o
-                            ambiente de capacitação técnica, focando na arquitetura de software e boas práticas de
-                            codificação.</p>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Alta Concorrência · ACID</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 mb-1">Motor Transacional de Alta Concorrência</h3>
+                        <p class="text-xs font-semibold text-blue-600 mb-3">FastAPI · PostgreSQL 16 · Redis Lock · asyncpg · k6</p>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed mb-3">
+                            Mecanismo de liquidação contábil e reserva de recursos sob colisão extrema. Implementa garantia estrita ACID sem dual-write via <strong>Transactional Outbox Pattern</strong> e Ledger Append-Only com chaves UUID de idempotência.
+                        </p>
+                        <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                            <li>Otimização MVCC com <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-800">fillfactor = 80</code> para updates in-place via HOT (Heap-Only Tuples).</li>
+                            <li>Lock distribuído no Redis com aquisição atômica e serialização pessimista segura (<code class="bg-slate-100 px-1 py-0.5 rounded text-slate-800">FOR UPDATE</code>).</li>
+                            <li><strong>Benchmark k6:</strong> 7.255 requisições concorrentes (50 VUs), 240 req/s, 0,00% de taxa de falha e 100% de integridade contábil.</li>
+                        </ul>
                     </div>
-                    <a href="https://github.com/Londrik/Senai.git" target="_blank"
-                        class="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center mt-2 text-sm">Ver
-                        no GitHub &rarr;</a>
+                    <div class="mt-4 pt-3 border-t border-slate-100">
+                        <span class="text-xs font-medium text-slate-500">Arquitetura de Alta Performance</span>
+                    </div>
                 </div>
 
-                <div
-                    class="border p-4 rounded-md shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between bg-white">
+                <!-- Projeto 2: Lakehouse Analítico -->
+                <div class="border border-slate-200 p-5 rounded-lg bg-white flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
                     <div>
-                        <h3 class="text-lg font-semibold text-gray-800">Plataforma para Idosos</h3>
-                        <p class="text-xs text-gray-500 mb-2">Tecnologias: Acessibilidade / Web / Mobile</p>
-                        <p class="text-gray-700 text-xs md:text-sm">Iniciativa voltada para inclusão digital e
-                            usabilidade simplificada, otimizando fluxos de interação e interfaces pensadas
-                            especificamente para o público idoso.</p>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Engenharia de Dados</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 mb-1">Azure Lakehouse Reviews (Medalhão)</h3>
+                        <p class="text-xs font-semibold text-emerald-600 mb-3">PySpark 3.5 · DuckDB · MinIO S3 · Streamlit · Plotly</p>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed mb-3">
+                            Data Lakehouse analítico ponta a ponta implementando a arquitetura Medalhão (Bronze, Silver e Gold) para ingestão, saneamento e cálculo distribuído de métricas analíticas.
+                        </p>
+                        <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                            <li>ETL batch com <strong>PySpark 3.5</strong> sobre MinIO S3 com compactação Snappy e particionamento Hive temporal.</li>
+                            <li>Camada analítica desacoplada com <strong>DuckDB</strong> via extensão <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-800">httpfs</code> executando pushdown queries vetorizadas in-memory direto do S3.</li>
+                            <li>Dashboard operacional em Streamlit + Plotly Express com complexidade de memória contida (&le; 1 GB).</li>
+                        </ul>
                     </div>
-                    <a href="https://github.com/Londrik/idosos.git" target="_blank"
-                        class="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center mt-2 text-sm">Ver
-                        no GitHub &rarr;</a>
+                    <div class="mt-4 pt-3 border-t border-slate-100">
+                        <span class="text-xs font-medium text-slate-500">Processamento Distribuído</span>
+                    </div>
                 </div>
 
-                <div
-                    class="border p-4 rounded-md shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between bg-white">
+                <!-- Projeto 3: Purple Team Homelab -->
+                <div class="border border-slate-200 p-5 rounded-lg bg-white flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
                     <div>
-                        <h3 class="text-lg font-semibold text-gray-800">Controle de Frotas (Backend)</h3>
-                        <p class="text-xs text-gray-500 mb-2">Tecnologias: Java / Arquitetura de Software</p>
-                        <p class="text-gray-700 text-xs md:text-sm">API robusta voltada ao gerenciamento de veículos,
-                            rotas e logística interna de frotas comerciais, priorizando segurança, desempenho de
-                            endpoints e estrutura limpa de serviços.</p>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2 py-0.5 rounded">Segurança & SIEM</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 mb-1">Purple Team Homelab & SOC SIEM</h3>
+                        <p class="text-xs font-semibold text-purple-600 mb-3">Elasticsearch 8 · Kibana SIEM · Filebeat · Fedora SELinux</p>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed mb-3">
+                            Ambiente integrado de emulação de adversários e detecção defensiva automatizada em Linux Fedora nativo com políticas rígidas de isolamento de volumes SELinux.
+                        </p>
+                        <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                            <li>Ingest Pipeline no Elasticsearch normalizando logs brutos para campos ECS (Elastic Common Schema).</li>
+                            <li>Detection Engine no Kibana com 6 regras ativas de detecção para SQLi, Path Traversal, XSS, BOLA/IDOR e Enumeração sensível.</li>
+                            <li>Script automatizado em Python de Red Team para disparo concorrente de ataques contra aplicação vulnerável.</li>
+                        </ul>
                     </div>
-                    <a href="https://github.com/Londrik/Controle-de-frotas-.git" target="_blank"
-                        class="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center mt-2 text-sm">Ver
-                        no GitHub &rarr;</a>
+                    <div class="mt-4 pt-3 border-t border-slate-100">
+                        <span class="text-xs font-medium text-slate-500">SIEM & Threat Detection</span>
+                    </div>
                 </div>
 
-                <div
-                    class="border p-4 rounded-md shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between bg-white">
-                    <div>
-                        <h3 class="text-lg font-semibold text-gray-800">Sistema de Gerenciamento de Biblioteca</h3>
-                        <p class="text-xs text-gray-500 mb-2">Tecnologias: PHP / Banco de Dados</p>
-                        <p class="text-gray-700 text-xs md:text-sm">Aplicação estruturada para o controle, empréstimo,
-                            devolução e catalogação de acervos bibliográficos, com painel administrativo e manipulação
-                            dinâmica de dados.</p>
-                    </div>
-                    <a href="https://github.com/Londrik/biblioteca.git" target="_blank"
-                        class="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center mt-2 text-sm">Ver
-                        no GitHub &rarr;</a>
-                </div>
             </div>
         </section>
 
-        <!-- SEÇÃO CONTATO CORRIGIDA COM SUPORTE TOTAL A MARCAS -->
-        <section id="contato" class="content-section card rounded-lg p-5 md:p-8 mb-6">
-            <h2 class="text-xl md:text-3xl font-bold accent-color">Contato</h2>
-            <p class="text-gray-700 mb-6 text-sm md:text-base">Estou sempre aberto a novas oportunidades e colaborações.
-                Entre em contato!</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm md:text-base">
+        <!-- Contato -->
+        <section id="contato" class="content-section card rounded-lg p-6 md:p-8">
+            <h2 class="text-xl md:text-2xl font-bold section-title">Contato</h2>
+            <p class="text-slate-700 mb-6 text-sm md:text-base">Aberto a novos projetos, colaborações e oportunidades em engenharia de software.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
 
                 <!-- Gmail -->
-                <div
-                    class="flex items-center p-3 border rounded-lg bg-white shadow-sm hover:bg-gray-50 transition-colors">
+                <div class="flex items-center p-3.5 border border-slate-200 rounded-lg bg-white shadow-sm hover:bg-slate-50 transition-colors">
                     <i class="fas fa-envelope text-red-500 text-xl w-8 text-center mr-3"></i>
                     <div class="flex flex-col min-w-0">
-                        <span class="text-xs font-semibold text-gray-500 uppercase">E-mail</span>
-                        <a href="mailto:henry.ribeiro2005@gmail.com"
-                            class="text-blue-600 hover:text-blue-800 font-medium break-all text-xs sm:text-sm">henry.ribeiro2005@gmail.com</a>
+                        <span class="text-[11px] font-bold text-slate-400 uppercase">E-mail</span>
+                        <a href="mailto:henry.ribeiro2005@gmail.com" class="text-blue-600 hover:text-blue-800 font-medium break-all text-xs sm:text-sm">henry.ribeiro2005@gmail.com</a>
                     </div>
                 </div>
 
                 <!-- WhatsApp -->
-                <div
-                    class="flex items-center p-3 border rounded-lg bg-white shadow-sm hover:bg-gray-50 transition-colors">
+                <div class="flex items-center p-3.5 border border-slate-200 rounded-lg bg-white shadow-sm hover:bg-slate-50 transition-colors">
                     <i class="fa-brands fa-whatsapp text-green-500 text-xl w-8 text-center mr-3"></i>
                     <div class="flex flex-col">
-                        <span class="text-xs font-semibold text-gray-500 uppercase">WhatsApp</span>
-                        <a href="https://wa.me/556196852499" target="_blank"
-                            class="text-blue-600 hover:text-blue-800 font-medium text-xs sm:text-sm">(61) 9685-2499</a>
+                        <span class="text-[11px] font-bold text-slate-400 uppercase">WhatsApp</span>
+                        <a href="https://wa.me/556196852499" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-xs sm:text-sm">(61) 9685-2499</a>
                     </div>
                 </div>
 
                 <!-- LinkedIn -->
-                <div
-                    class="flex items-center p-3 border rounded-lg bg-white shadow-sm hover:bg-gray-50 transition-colors">
+                <div class="flex items-center p-3.5 border border-slate-200 rounded-lg bg-white shadow-sm hover:bg-slate-50 transition-colors">
                     <i class="fa-brands fa-linkedin text-blue-600 text-xl w-8 text-center mr-3"></i>
                     <div class="flex flex-col">
-                        <span class="text-xs font-semibold text-gray-500 uppercase">LinkedIn</span>
-                        <a href="https://www.linkedin.com/in/henryribeiro" target="_blank"
-                            class="text-blue-600 hover:text-blue-800 font-medium text-xs sm:text-sm">in/henryribeiro</a>
+                        <span class="text-[11px] font-bold text-slate-400 uppercase">LinkedIn</span>
+                        <a href="https://www.linkedin.com/in/henryribeiro" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-xs sm:text-sm">in/henryribeiro</a>
                     </div>
                 </div>
 
                 <!-- GitHub -->
-                <div
-                    class="flex items-center p-3 border rounded-lg bg-white shadow-sm hover:bg-gray-50 transition-colors">
-                    <i class="fa-brands fa-github text-gray-900 text-xl w-8 text-center mr-3"></i>
+                <div class="flex items-center p-3.5 border border-slate-200 rounded-lg bg-white shadow-sm hover:bg-slate-50 transition-colors">
+                    <i class="fa-brands fa-github text-slate-900 text-xl w-8 text-center mr-3"></i>
                     <div class="flex flex-col">
-                        <span class="text-xs font-semibold text-gray-500 uppercase">GitHub</span>
-                        <a href="https://github.com/Londrik" target="_blank"
-                            class="text-blue-600 hover:text-blue-800 font-medium text-xs sm:text-sm">github.com/Londrik</a>
+                        <span class="text-[11px] font-bold text-slate-400 uppercase">GitHub</span>
+                        <a href="https://github.com/Londrik" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-xs sm:text-sm">github.com/Londrik</a>
                     </div>
                 </div>
 
@@ -392,52 +412,29 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            // Smooth scroll inteligente adaptado para mobile/desktop
-            const navLinks = document.querySelectorAll('#nav-menu a[href^="#"]');
-            navLinks.forEach(link => {
-                link.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('href');
-                    const targetElement = document.querySelector(targetId);
-                    if (targetElement) {
-                        // Calcula o offset dinamicamente com base no tamanho da tela (menu superior ou lateral)
-                        const isMobile = window.innerWidth < 768;
-                        const offsetTop = targetElement.offsetTop - (isMobile ? 120 : 40);
-                        window.scrollTo({
-                            top: offsetTop,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-
-            // Gerenciador dinâmico de classe ativa ao rolar
             const sections = document.querySelectorAll('.content-section');
             const menuLinks = document.querySelectorAll('#nav-menu a');
 
             function changeActiveLink() {
-                let index = sections.length;
-                const isMobile = window.innerWidth < 768;
-                while (--index && window.scrollY + (isMobile ? 140 : 100) < sections[index].offsetTop) { }
-                menuLinks.forEach((link) => link.classList.remove('active'));
-                if (menuLinks[index]) {
-                    menuLinks[index].classList.add('active');
-                    // No mobile, rola a barra de navegação para manter o item ativo visível
-                    if (isMobile) {
-                        const activeLi = menuLinks[index].parentElement;
-                        const navMenu = document.getElementById('nav-menu');
-                        navMenu.scrollTo({
-                            left: activeLi.offsetLeft - 20,
-                            behavior: 'smooth'
-                        });
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (window.scrollY >= sectionTop - 120) {
+                        current = section.getAttribute('id');
                     }
-                }
+                });
+
+                menuLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
             }
 
             changeActiveLink();
             window.addEventListener('scroll', changeActiveLink);
 
-            // Ano dinâmico do rodapé
             const yearElement = document.getElementById('currentYear');
             if (yearElement) {
                 yearElement.textContent = new Date().getFullYear();
